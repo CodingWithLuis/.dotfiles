@@ -5,6 +5,8 @@ return {
     opts = {
         formatters_by_ft = {
             blade = { "blade-formatter" },
+            php = { "pint" },
+            twig = { "djlint" },
         },
         format_on_save = {
             timeout_ms = 3000,

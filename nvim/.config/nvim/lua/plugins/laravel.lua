@@ -19,6 +19,7 @@ return {
         { "<leader>lc", function() Laravel.pickers.commands() end,             desc = "Laravel: Open Commands Picker" },
         { "<leader>lo", function() Laravel.pickers.resources() end,            desc = "Laravel: Open Resources Picker" },
         { "<leader>lp", function() Laravel.commands.run("command_center") end, desc = "Laravel: Open Command Center" },
+        { "<leader>lu", function() Laravel.commands.run("hub") end,            desc = "Laravel Artisan hub" },
         {
             "gf",
             function()

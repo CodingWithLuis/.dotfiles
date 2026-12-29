@@ -29,6 +29,14 @@ vim.lsp.enable('jsonls')
 vim.lsp.enable('texlab')
 vim.lsp.enable('tailwindcss')
 
+vim.lsp.config("gopls", {
+    cmd = { "gopls" },
+    filetypes = { "go", "gomod", "gowork", "gotmpl" },
+    root_markers = { "go.work", "go.mod", ".git" },
+})
+
+vim.lsp.enable("gopls")
+
 local vtsls_config = require('lsp.vtsls')
 vim.lsp.config.vtsls = vtsls_config
 vim.lsp.enable('vtsls')
@@ -40,6 +48,7 @@ vim.lsp.enable('emmet_ls')
 
 vim.lsp.enable('csharp_ls')
 vim.lsp.enable('eslint')
+vim.lsp.enable('twiggy_language_server')
 
 vim.filetype.add({
     pattern = { ['.*%.blade%.php'] = 'blade' }
@@ -57,9 +66,13 @@ require("mappings.general")
 require("mappings.fugitive")
 require("mappings.oil")
 require("mappings.harpoon")
-require("config.treesiter-parsers")
 require("config.dap-adapters")
 require("config.telescope")
+
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = { 'php', 'blade', 'vue', 'html', 'javascript', 'json', 'markdown', 'twig' },
+    callback = function() vim.treesitter.start() end,
+})
 
 vim.g.gruvbox_baby_transparent_mode = 1
 vim.g.use_original_palette = true
@@ -88,7 +101,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
         vim.keymap.set("n", "gD", '<cmd>lua vim.lsp.buf.declaration()<cr>', opts)
         vim.keymap.set("n", "gi", '<cmd>lua vim.lsp.buf.implementation()<cr>', opts)
         vim.keymap.set("n", "grr", '<cmd>lua vim.lsp.buf.references()<cr>', opts)
-        vim.keymap.set("n", "gs", function() vim.lsp.buf.signature_help() end, opts)
+        vim.keymap.set("n", "<leader>gs", '<cmd>lua vim.lsp.buf.signature_help()<cr>', opts)
         vim.keymap.set("n", "<leader>vca", function() vim.lsp.buf.code_action() end, opts)
     end,
 })
