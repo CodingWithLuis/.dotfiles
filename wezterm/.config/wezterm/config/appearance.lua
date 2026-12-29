@@ -8,7 +8,7 @@ function module.apply_to_config(config)
     config.background = {
         {
             source = {
-                File = wezterm.config_dir .. "/backgrounds/pexels.jpg"
+                File = wezterm.config_dir .. "/backgrounds/5cm-per-second.jpg"
             },
             hsb = {
                 hue = 1.0,
