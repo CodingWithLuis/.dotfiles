@@ -1,5 +1,1 @@
-return {
-    "kylechui/nvim-surround",
-    version = "*",
-    event = "VeryLazy",
-}
+require("nvim-surround").setup({})

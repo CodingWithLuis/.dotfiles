@@ -1,3 +1,0 @@
-return {
-    'HerringtonDarkholme/yats.vim'
-}

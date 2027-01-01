@@ -1,10 +1,9 @@
-return {
-    'ricardoramirezr/blade-nav.nvim',
-    dependencies = {                  -- totally optional
-        'hrsh7th/nvim-cmp',           -- if using nvim-cmp
-    },
-    ft = { 'blade', 'php' },          -- optional, improves startup time
-    opts = {
-        close_tag_on_complete = true, -- default: true
-    }
-}
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = { 'blade', 'php' },
+    once = true,
+    callback = function()
+        require('blade-nav').setup({
+            close_tag_on_complete = true,
+        })
+    end,
+})

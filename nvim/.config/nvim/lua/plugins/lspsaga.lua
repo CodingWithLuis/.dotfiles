@@ -1,17 +1,23 @@
-return {
-    'nvimdev/lspsaga.nvim',
-    keys = {
-        { "<leader>ca", ":Lspsaga code_action<cr>" },
-        { "<leader>gr", "<cmd>Lspsaga rename<cr>" },
-        { "<leader>lz", "<cmd>Lspsaga term_toggle lazygit<CR>" },
-        { "<leader>o",  "<cmd>Lspsaga outline<cr>" },
+require("lspsaga").setup({
+    symbol_in_winbar = {
+        enable = true,
     },
-    event = { "VeryLazy" },
-    opts = {
-        symbol_in_winbar = { enable = true },
-    },
-    dependencies = {
-        'nvim-treesitter/nvim-treesitter',
-        'nvim-tree/nvim-web-devicons'
-    }
-}
+})
+
+local map = vim.keymap.set
+
+map("n", "<leader>ca", "<cmd>Lspsaga code_action<CR>", {
+    desc = "LSP: Code Action",
+})
+
+map("n", "<leader>gr", "<cmd>Lspsaga rename<CR>", {
+    desc = "LSP: Rename",
+})
+
+map("n", "<leader>lz", "<cmd>Lspsaga term_toggle lazygit<CR>", {
+    desc = "Lspsaga: Toggle Lazygit",
+})
+
+map("n", "<leader>o", "<cmd>Lspsaga outline<CR>", {
+    desc = "Lspsaga: Outline",
+})

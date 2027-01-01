@@ -1,7 +1,11 @@
-return {
-    'hrsh7th/cmp-vsnip',
-    'hrsh7th/vim-vsnip',
-    'hrsh7th/vim-vsnip-integ',
-    'onecentlin/laravel-blade-snippets-vscode',
-    'onecentlin/laravel5-snippets-vscode'
-}
+local ls = require('luasnip')
+
+-- Load VSCode-compatible snippets
+require('luasnip.loaders.from_vscode').lazy_load()
+
+ls.config.set_config({
+    history = true,
+    update_events = 'TextChanged,TextChangedI',
+    enable_autosnippets = true,
+})
+

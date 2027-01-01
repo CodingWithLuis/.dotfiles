@@ -1,3 +1,0 @@
-return {
-    'crispgm/nvim-go'
-}
